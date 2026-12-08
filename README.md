@@ -178,21 +178,7 @@ Across India and the world, millions of skilled engineers, freelancers, and prof
 
 
 
-\## 🚀 Quick Start (Run Locally in 30 Seconds)
-
-1\. \*\*Clone the repository:\*\*
-
-&#x20;  ```bash
-
-&#x20;  git clone https://github.com
-
-&#x20;  cd SyncSpeak-AI
-
-&#x20;  ```
-
-2\. \*\*Launch the application:\*\*
-
-&#x20;  \* Open the folder in \*\*VS Code\*\* and click \*\*Go Live\*\* (Live Server), or open `index.html` directly in \*\*Microsoft Edge\*\* / \*\*Google Chrome\*\*.
+\*\*Microsoft Edge\*\* / \*\*Google Chrome\*\*.
 
 3\. \*\*Start Communicating:\*\*
 
@@ -200,7 +186,16 @@ Across India and the world, millions of skilled engineers, freelancers, and prof
 
 
 
-\---
+\---## 🚀 **Quick Start (Run Locally)**
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/wadikartejas-rgb/SyncSpeak-AI.git
+   cd SyncSpeak-AI
+   ```
+2. **Launch the application:**
+   * Open the folder in **VS Code** and click **Go Live** (Live Server), or open `index.html` directly in **Microsoft Edge** / **Google Chrome**.
+3. **Start Communicating:**
+   * Allow **Microphone permissions**, choose your theme and native language, select your partner's language, and click **I am Speaking** or **Partner is Speaking**.
 
 
 
