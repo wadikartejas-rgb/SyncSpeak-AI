@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncSpeak — Universal Two-Way Voice Bridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo">🌐 Sync<span>Speak</span></div>
+        <p class="tagline">Real-Time Natural Voice Bridge • Zero Language Barriers</p>
+        <div class="policy-badge">
+            🛡️ <strong>Ethical Policy:</strong> Pure Communication Bridge — Zero AI Answer Generation, 100% Authentic Talent.
+        </div>
+        <div class="header-actions">
+            <label for="themeSwitcher">APPEARANCE</label>
+            <select id="themeSwitcher" aria-describedby="themeStatus">
+                <option value="midnight">Midnight Cyber (Dark)</option>
+                <option value="daylight">Executive Daylight (Corporate Light)</option>
+                <option value="emerald">Emerald Studio (Forest Slate)</option>
+            </select>
+            <span id="themeStatus" role="status" aria-live="polite"></span>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <aside class="settings-column" aria-label="Settings and integrations">
+            <section class="settings-grid" aria-label="Conversation settings">
+                <div class="control-card language-settings-card">
+                    <div class="card-heading">
+                        <span class="card-kicker">CONFIGURATION</span>
+                        <h2>Language &amp; voice</h2>
+                    </div>
+                    <div class="language-settings-fields">
+                        <div class="setting-field">
+                            <label for="myLang">1. My Language</label>
+                            <select id="myLang">
+                                <option value="mr-IN|mr">मराठी (Marathi)</option>
+                                <option value="hi-IN|hi">हिंदी (Hindi)</option>
+                                <option value="gu-IN|gu">ગુજરાતી (Gujarati)</option>
+                                <option value="bn-IN|bn">বাংলা (Bengali)</option>
+                                <option value="ta-IN|ta">தமிழ் (Tamil)</option>
+                                <option value="te-IN|te">తెలుగు (Telugu)</option>
+                                <option value="kn-IN|kn">ಕನ್ನಡ (Kannada)</option>
+                                <option value="ml-IN|ml">മലയാളം (Malayalam)</option>
+                                <option value="pa-IN|pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                                <option value="or-IN|or">ଓଡ଼ିଆ (Odia)</option>
+                                <option value="ur-IN|ur">اردو (Urdu)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-field">
+                            <label for="partnerLang">2. Partner Language</label>
+                            <select id="partnerLang">
+                                <option value="en-US|en">English (Global Default)</option>
+                                <option value="ja-JP|ja">Japanese (日本語)</option>
+                                <option value="fr-FR|fr">French (Français)</option>
+                                <option value="de-DE|de">German (Deutsch)</option>
+                                <option value="es-ES|es">Spanish (Español)</option>
+                                <option value="ar-SA|ar">Arabic (العربية)</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-field voice-field">
+                            <label for="voiceGender">3. Voice Persona (Natural Neural Voice)</label>
+                            <select id="voiceGender">
+                                <option value="male">👨 Male Voice (Natural)</option>
+                                <option value="female">👩 Female Voice (Natural)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-card audio-output-card">
+                    <div class="output-device-heading">
+                        <label for="audioOutputDevice">4. Output Audio Device</label>
+                        <div class="audio-help">
+                            <button class="audio-help-trigger" type="button" aria-label="How to route audio into a meeting" aria-describedby="audioRoutingTooltip">?</button>
+                            <div id="audioRoutingTooltip" class="audio-help-tooltip" role="tooltip">
+                                To send SyncSpeak into a call, select your virtual cable playback device here (for example, “CABLE Input”). In Zoom, Google Meet, or Teams, choose its matching recording device (for example, “CABLE Output”) as the meeting microphone. Native browser voices use your system default output; set the virtual cable as the system default to route those.
+                            </div>
+                        </div>
+                    </div>
+                    <select id="audioOutputDevice" aria-describedby="audioOutputStatus">
+                        <option value="">System default (speakers)</option>
+                    </select>
+                    <div class="output-device-actions">
+                        <button id="refreshAudioDevices" class="refresh-devices-btn" type="button">Refresh Devices</button>
+                        <p id="audioOutputStatus" class="device-status" role="status" aria-live="polite">Browser speech uses your system default output.</p>
+                    </div>
+                </div>
+
+                <div class="control-card platform-card">
+                    <label for="commPlatform">5. Communication Channel / Platform Hub</label>
+                    <div class="platform-controls">
+                        <select id="commPlatform" aria-describedby="platformGuide">
+                            <option value="" selected disabled>Choose a platform</option>
+                            <optgroup label="Social &amp; Messaging">
+                                <option value="instagram">Instagram (Audio/Video Calls &amp; Voice Notes)</option>
+                                <option value="whatsapp">WhatsApp (Desktop/Web Call)</option>
+                                <option value="telegram">Telegram Call</option>
+                            </optgroup>
+                            <optgroup label="Video Meetings">
+                                <option value="google-meet">Google Meet</option>
+                                <option value="zoom">Zoom Meeting</option>
+                                <option value="teams">Microsoft Teams</option>
+                            </optgroup>
+                            <optgroup label="Device Calling">
+                                <option value="device-audio">Device Audio Call (Phone / Speaker Bridge)</option>
+                                <option value="device-video">Device Video Call (Native Dialer / FaceTime)</option>
+                                <option value="syncspeak-web-call">SyncSpeak Instant Web Call</option>
+                            </optgroup>
+                        </select>
+                        <button id="launchPlatform" class="btn primary-btn launch-platform-btn" type="button" disabled>Launch Platform</button>
+                    </div>
+                    <div id="platformGuide" class="platform-guide" role="status" aria-live="polite">
+                        Choose a platform to see call setup and audio-routing instructions.
+                    </div>
+                </div>
+            </section>
+
+            <details class="voice-cloning-card">
+                <summary>🎙️ Voice Cloning Settings <span>Optional • ElevenLabs Pro</span></summary>
+                <div class="voice-cloning-content">
+                    <fieldset class="voice-mode-options">
+                        <legend>Voice mode</legend>
+                        <label class="mode-option">
+                            <input type="radio" name="speechMode" value="standard" checked>
+                            <span>Standard Neural Voice (Free)</span>
+                        </label>
+                        <label class="mode-option">
+                            <input type="radio" name="speechMode" value="pro">
+                            <span>Clone My Real Voice (ElevenLabs Pro)</span>
+                        </label>
+                    </fieldset>
+
+                    <div class="recording-controls">
+                        <button id="recordVoiceSample" class="btn secondary-btn" type="button">🎤 Record 10s Voice Sample</button>
+                        <p id="recordingCountdown" class="voice-status" role="status" aria-live="polite">No voice sample recorded.</p>
+                        <audio id="voiceSamplePreview" controls hidden></audio>
+                    </div>
+
+                    <div class="clone-setup">
+                        <label for="elevenLabsApiKey">ElevenLabs API Key</label>
+                        <input id="elevenLabsApiKey" type="password" autocomplete="off" placeholder="Enter your ElevenLabs API key">
+                        <button id="createVoiceClone" class="btn primary-btn" type="button" disabled>Create Voice Clone</button>
+                    </div>
+
+                    <p id="cloningStatus" class="voice-status" role="status" aria-live="polite">Record a sample and enter your API key to create a clone.</p>
+                    <p class="privacy-note">Only record your own voice or a voice you have permission to clone. Your sample is uploaded to ElevenLabs when you create a clone. Your API key is sent directly to ElevenLabs and is not saved by this page; use a backend proxy before deploying this app publicly.</p>
+                </div>
+            </details>
+        </aside>
+
+        <section class="studio-column" aria-label="Live Translation Studio">
+            <div class="studio-heading">
+                <div>
+                    <span class="card-kicker">LIVE TRANSLATION</span>
+                    <h2>Translation Studio</h2>
+                </div>
+                <span class="studio-live-indicator"><span></span> TWO-WAY</span>
+            </div>
+
+            <section class="action-buttons">
+                <button id="btnMyTurn" class="btn primary-btn" onclick="startListening('user')">
+                    🎤 I am Speaking (My Language)
+                </button>
+                <button id="btnPartnerTurn" class="btn secondary-btn" onclick="startListening('partner')">
+                    🎧 Partner is Speaking (Foreign Language)
+                </button>
+            </section>
+
+            <section class="transcript-panel" aria-label="Live translation">
+                <div class="speech-box">
+                    <span class="box-label">Original Speech Detected</span>
+                    <p id="originalOutput">Click a button above and start speaking...</p>
+                </div>
+                <div class="speech-box translated">
+                    <span class="box-label">Translated &amp; Spoken Output</span>
+                    <p id="translatedOutput">Natural human voice output will appear and play here...</p>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="history-header">
+                    <div>
+                        <span class="card-kicker">SESSION TRANSCRIPT</span>
+                        <h3>📋 Live Conversation Log</h3>
+                    </div>
+                    <button class="clear-btn" onclick="clearLog()">Clear Log</button>
+                </div>
+                <div id="conversationLog" class="log-list"></div>
+            </section>
+        </section>
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
